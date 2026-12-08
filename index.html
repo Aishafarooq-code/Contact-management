@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Manager</title>
+</head>
+<body>
+
+</body>
+<script>
+let contacts = [];
+function addContact() {
+
+    let name = prompt("Enter Name");
+
+    let phone = prompt("Enter Phone");
+
+    contacts.push({
+        name: name,
+        phone: phone
+    });
+
+    console.log("Contact Added!");
+}
+function viewContact() {
+
+    for (let i = 0; i < contacts.length; i++) {
+
+        console.log(contacts[i].name);
+        console.log(contacts[i].phone);
+
+    }
+
+}
+function searchContact() {
+
+    let name = prompt("Enter Name");
+
+    let result = contacts.find(c => c.name === name);
+
+    if (result) {
+        console.log(result);
+    }
+    else {
+        console.log("Contact Not Found");
+    }
+
+}
+function deleteContact() {
+
+    let name = prompt("Enter Name");
+
+    let index = contacts.findIndex(c => c.name === name);
+
+    if (index !== -1) {
+        contacts.splice(index, 1);
+        console.log("Contact Deleted!");
+    }
+    else {
+        console.log("Contact Not Found");
+    }
+
+}
+let choice;
+
+while (choice != 5) {
+
+    choice = prompt(
+        "1. Add Contact\n" +
+        "2. View Contact\n" +
+        "3. Search Contact\n" +
+        "4. Delete Contact\n" +
+        "5. Exit"
+    );
+
+    if (choice == 1) {
+        addContact();
+    }
+    else if (choice == 2) {
+        viewContact();
+    }
+    else if (choice == 3) {
+        searchContact();
+    }
+    else if (choice == 4) {
+        deleteContact();
+    }
+    else if (choice == 5) {
+        console.log("Good Bye!");
+    }
+    else {
+        console.log("Wrong Choice!");
+    }
+
+}
+
+</script>
+</html>
